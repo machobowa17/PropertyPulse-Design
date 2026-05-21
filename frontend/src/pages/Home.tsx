@@ -1,0 +1,122 @@
+import { lazy, Suspense } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Leaf } from 'lucide-react';
+import SearchBox from '../components/SearchBox';
+
+const HomeMap = lazy(() => import('../components/HomeMap'));
+
+const EXAMPLE_PLACES = [
+  { q: 'SW1A 1AA', hint: 'Westminster' },
+  { q: 'M1 1AE',   hint: 'Manchester' },
+  { q: 'E1 6RF',   hint: 'Whitechapel' },
+  { q: 'BS1 4DJ',  hint: 'Bristol' },
+  { q: 'CR5 1RA',  hint: 'Coulsdon' },
+  { q: 'Edinburgh', hint: 'Scotland' },
+];
+
+export default function Home() {
+  const navigate = useNavigate();
+
+  return (
+    <div className="min-h-dvh flex flex-col bg-white">
+      {/* Nav */}
+      <nav className="px-6 lg:px-10 py-5 flex items-center justify-between relative z-20">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center">
+            <Leaf className="w-4 h-4 text-white" />
+          </div>
+          <span className="font-bold text-lg tracking-tight text-gray-900">PropertyPulse</span>
+        </div>
+      </nav>
+
+      {/* Subtle background accents */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+        <div
+          className="absolute w-[800px] h-[800px] rounded-full opacity-[0.04]"
+          style={{
+            background: 'radial-gradient(circle, #3b82f6, transparent 70%)',
+            top: '-15%',
+            right: '-5%',
+          }}
+        />
+        <div
+          className="absolute w-[600px] h-[600px] rounded-full opacity-[0.03]"
+          style={{
+            background: 'radial-gradient(circle, #8b5cf6, transparent 70%)',
+            bottom: '0%',
+            left: '-5%',
+          }}
+        />
+      </div>
+
+      {/* Single-screen layout */}
+      <main className="flex-1 flex flex-col justify-center relative z-10">
+        <div className="max-w-7xl mx-auto w-full px-6 lg:px-10">
+          <div className="flex flex-col lg:flex-row lg:items-start lg:gap-16">
+            {/* Left: headline + search */}
+            <div className="flex-1 max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-600 text-xs font-medium mb-5">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse" />
+                Free · Open Data · Every Postcode
+              </div>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter text-gray-900 leading-[0.95] mb-4">
+                Move with{'\n'}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-brand-400">
+                  certainty.
+                </span>
+              </h1>
+
+              <p className="text-base text-gray-500 mb-8 max-w-md leading-relaxed">
+                The right home isn't just about the property — it's about the life
+                that comes with the address.
+              </p>
+
+              {/* Search */}
+              <div className="max-w-xl">
+                <SearchBox size="lg" placeholder="Search postcode, place, or address..." variant="light" />
+              </div>
+
+              {/* Quick links */}
+              <div className="flex flex-wrap gap-2 mt-5">
+                {EXAMPLE_PLACES.map(({ q, hint }) => (
+                  <button
+                    key={q}
+                    onClick={() => navigate(`/results?q=${encodeURIComponent(q)}`)}
+                    className="group flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm
+                               bg-gray-50 border border-gray-200
+                               hover:bg-brand-50 hover:border-brand-200 active:scale-95 transition-all duration-200 cursor-pointer"
+                  >
+                    <span className="font-mono font-semibold text-gray-700 group-hover:text-brand-700 text-xs">{q}</span>
+                    <span className="text-gray-400 text-xs group-hover:text-brand-500">{hint}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Right: Interactive map — browse by zooming in */}
+            <div className="flex-1 max-w-lg mt-10 lg:mt-0">
+              <div className="rounded-2xl overflow-hidden shadow-lg border border-gray-200" style={{ height: '420px' }}>
+                <Suspense fallback={
+                  <div className="w-full h-full bg-gray-100 flex items-center justify-center text-sm text-gray-400">
+                    Loading map…
+                  </div>
+                }>
+                  <HomeMap />
+                </Suspense>
+              </div>
+              <p className="text-[11px] text-gray-400 mt-2 text-center">
+                Or zoom into the map and click any property to explore it
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="relative z-10 px-6 lg:px-10 py-4 text-center text-xs text-gray-400 border-t border-gray-100">
+        Data from OS, Land Registry, ONS, Ofcom, Ofsted, NHS data &copy; Crown Copyright. &copy; OpenStreetMap Contributors. See <a href="/data-attribution" className="underline hover:text-gray-600 transition-colors">data sources</a> for the full list.
+      </footer>
+    </div>
+  );
+}

@@ -1,0 +1,185 @@
+/* ═══════════════════════════════════════════════════════════════
+   Dossier · Warm — CSS Override Scope
+
+   Applied via `.dossier-warm` ancestor class on the dossier page.
+   Remaps all Tailwind CSS custom properties and common utility
+   classes to the Dossier · Warm palette without touching any
+   existing component source files.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 1. CSS Variable Overrides ───────────────────────────────── */
+.dossier-warm {
+  /* Brand scale → red-based (#A82424) */
+  --color-brand-50:  #fdf2f2;
+  --color-brand-100: #f9dada;
+  --color-brand-200: #f0aeae;
+  --color-brand-300: #dc7474;
+  --color-brand-400: #c64848;
+  --color-brand-500: #b83030;
+  --color-brand-600: #A82424;
+  --color-brand-700: #8c1e1e;
+  --color-brand-800: #701a1a;
+  --color-brand-900: #5a1515;
+  --color-brand-950: #3a0d0d;
+
+  /* Signal colours */
+  --color-signal-green: #3F6B4F;
+  --color-signal-green-bg: rgba(63, 107, 79, 0.1);
+  --color-signal-amber: #946B12;
+  --color-signal-amber-bg: rgba(148, 107, 18, 0.1);
+  --color-signal-red: #A82424;
+  --color-signal-red-bg: rgba(168, 36, 36, 0.08);
+
+  /* Surfaces */
+  --color-surface: #FCF8EE;
+  --color-surface-raised: #FCF8EE;
+  --color-surface-warm: #F7F1E8;
+  --color-surface-secondary: #F0EAD8;
+
+  /* Ink */
+  --color-ink: #0E0E10;
+  --color-ink-muted: #5C5C5C;
+  --color-ink-faint: #8A8A8A;
+
+  /* Dividers */
+  --color-divider: #D4CFC4;
+  --color-border-base: #D4CFC4;
+
+  /* Font override: sans → serif within dossier */
+  --font-sans: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+
+}
+
+/* ── 2. Sharp Edges — No Rounded Corners, No Shadows ──────── */
+.dossier-warm *,
+.dossier-warm *::before,
+.dossier-warm *::after {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  /* Override Tailwind's antialiased preset — use subpixel rendering (matches reference) */
+  -webkit-font-smoothing: auto !important;
+  -moz-osx-font-smoothing: auto !important;
+}
+
+/* ── 3. Hardcoded Tailwind Colour Class Overrides ────────── */
+/* bg-white used pervasively in table rows, cards, popups */
+.dossier-warm .bg-white { background-color: #FCF8EE !important; }
+
+/* Emerald (Ofsted Outstanding, good signals) → dossier green */
+.dossier-warm .bg-emerald-50,
+.dossier-warm .bg-emerald-100 { background-color: rgba(63, 107, 79, 0.12) !important; }
+.dossier-warm .text-emerald-700,
+.dossier-warm .text-emerald-800 { color: #3F6B4F !important; }
+.dossier-warm .border-emerald-200 { border-color: rgba(63, 107, 79, 0.25) !important; }
+.dossier-warm .bg-emerald-500 { background-color: #3F6B4F !important; }
+
+/* Green → dossier green */
+.dossier-warm .bg-green-50 { background-color: rgba(63, 107, 79, 0.1) !important; }
+.dossier-warm .text-green-700 { color: #3F6B4F !important; }
+.dossier-warm .border-green-200 { border-color: rgba(63, 107, 79, 0.25) !important; }
+.dossier-warm .bg-green-400,
+.dossier-warm .bg-green-500 { background-color: #3F6B4F !important; }
+
+/* Amber → dossier amber */
+.dossier-warm .bg-amber-50,
+.dossier-warm .bg-amber-100 { background-color: rgba(148, 107, 18, 0.12) !important; }
+.dossier-warm .text-amber-600,
+.dossier-warm .text-amber-700,
+.dossier-warm .text-amber-800 { color: #946B12 !important; }
+.dossier-warm .border-amber-200 { border-color: rgba(148, 107, 18, 0.25) !important; }
+
+/* Red → dossier red */
+.dossier-warm .bg-red-50,
+.dossier-warm .bg-red-100 { background-color: rgba(168, 36, 36, 0.1) !important; }
+.dossier-warm .text-red-600,
+.dossier-warm .text-red-700,
+.dossier-warm .text-red-800 { color: #A82424 !important; }
+.dossier-warm .border-red-200 { border-color: rgba(168, 36, 36, 0.25) !important; }
+
+/* Rose (crime bars, etc.) → dossier red */
+.dossier-warm .bg-rose-50 { background-color: rgba(168, 36, 36, 0.08) !important; }
+.dossier-warm [class*="bg-rose-400"] { background-color: rgba(168, 36, 36, 0.55) !important; }
+
+/* Blue (Ofsted Good, brand buttons, charts) → dossier red */
+.dossier-warm .bg-blue-50,
+.dossier-warm .bg-blue-100 { background-color: rgba(168, 36, 36, 0.08) !important; }
+.dossier-warm .text-blue-600,
+.dossier-warm .text-blue-700 { color: #A82424 !important; }
+.dossier-warm .bg-blue-400,
+.dossier-warm .bg-blue-500,
+.dossier-warm .bg-blue-600 { background-color: #A82424 !important; }
+.dossier-warm .border-blue-200 { border-color: rgba(168, 36, 36, 0.2) !important; }
+
+/* Indigo/Violet/Purple → dossier muted */
+.dossier-warm .bg-indigo-400,
+.dossier-warm .bg-purple-400,
+.dossier-warm .bg-violet-400 { background-color: #5C5C5C !important; }
+.dossier-warm .text-indigo-600,
+.dossier-warm .text-purple-600 { color: #5C5C5C !important; }
+
+/* ── 4. Map Container Warm Filter ─────────────────────────── */
+.dossier-warm .maplibregl-map,
+.dossier-warm .maplibregl-map * {
+  border-radius: 0 !important;  /* keep map internals sharp */
+}
+/* The outer wrapper gets rounded corners (override the global reset) */
+.dossier-warm [data-dossier-map-wrap] {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+.dossier-warm canvas.maplibregl-canvas {
+  filter: sepia(0.18) saturate(0.82) brightness(1.03) hue-rotate(-8deg);
+}
+
+/* Map popup / controls → dossier fonts */
+.dossier-warm .maplibregl-popup-content {
+  background: #FCF8EE !important;
+  border: 1px solid #1A1A1C !important;
+  font-family: 'Fraunces', Georgia, serif !important;
+  color: #0E0E10 !important;
+}
+.dossier-warm .maplibregl-popup-tip {
+  border-top-color: #1A1A1C !important;
+}
+.dossier-warm .maplibregl-ctrl-group {
+  background: #FCF8EE !important;
+  border: 1px solid #1A1A1C !important;
+}
+.dossier-warm .maplibregl-ctrl-group button {
+  background: #FCF8EE !important;
+  border-bottom-color: #D4CFC4 !important;
+}
+.dossier-warm .maplibregl-ctrl-attrib {
+  background: rgba(252, 248, 238, 0.85) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 10px !important;
+  color: #5C5C5C !important;
+}
+
+/* ── 5. Recharts Structural Overrides ─────────────────────── */
+/* Data colours (fill/stroke on bars, lines, areas, radar) are handled
+   per-component via isDossierMode() + dossierPalette.ts — NOT here.
+   Only structural/chrome elements are overridden in CSS. */
+.dossier-warm .recharts-cartesian-grid line { stroke: #D4CFC4 !important; }
+.dossier-warm .recharts-text { fill: #5C5C5C !important; font-family: 'JetBrains Mono', monospace !important; }
+.dossier-warm .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #FCF8EE !important;
+  border: 1px solid #1A1A1C !important;
+  font-family: 'Fraunces', Georgia, serif !important;
+}
+.dossier-warm .recharts-polar-grid line,
+.dossier-warm .recharts-polar-grid circle { stroke: #D4CFC4 !important; }
+/* Reference lines */
+.dossier-warm .recharts-reference-line line { stroke: #5C5C5C !important; stroke-dasharray: 4 3 !important; }
+/* Single-series line/area fallback — monochrome red for any chart not
+   explicitly themed via JS. Does NOT override bars/donuts. */
+.dossier-warm .recharts-line .recharts-curve { stroke: #A82424 !important; }
+.dossier-warm .recharts-area .recharts-area-area { fill: #A82424 !important; fill-opacity: 0.08 !important; }
+.dossier-warm .recharts-area .recharts-area-curve { stroke: #A82424 !important; }
+.dossier-warm .recharts-active-dot circle { fill: #A82424 !important; stroke: #FCF8EE !important; }
+
+/* ── 6. Scrollbar Styling ─────────────────────────────────── */
+.dossier-warm ::-webkit-scrollbar { width: 6px; height: 6px; }
+.dossier-warm ::-webkit-scrollbar-track { background: #F7F1E8; }
+.dossier-warm ::-webkit-scrollbar-thumb { background: #D4CFC4; }
+.dossier-warm ::-webkit-scrollbar-thumb:hover { background: #5C5C5C; }

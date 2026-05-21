@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import './styles/dossier-warm.css';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #3b82f6;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a5f;
+  --color-brand-950: #0c1929;
+  --color-signal-green: #059669;
+  --color-signal-green-bg: #ecfdf5;
+  --color-signal-amber: #d97706;
+  --color-signal-amber-bg: #fffbeb;
+  --color-signal-red: #dc2626;
+  --color-signal-red-bg: #fef2f2;
+  --color-surface: #faf9f7;
+  --color-surface-raised: #ffffff;
+  --color-surface-warm: #f5f3ef;
+  --color-ink: #18181b;
+  --color-ink-muted: #71717a;
+  --color-ink-faint: #a1a1aa;
+  --color-divider: #e4e4e7;
+
+  /* ── Dossier · Warm tokens ──────────────────────────────── */
+  --font-dw-serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-dw-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+  --color-dw-bg: #F7F1E8;
+  --color-dw-paper: #FCF8EE;
+  --color-dw-ink: #0E0E10;
+  --color-dw-rule: #1A1A1C;
+  --color-dw-muted: #5C5C5C;
+  --color-dw-red: #A82424;
+  --color-dw-amber: #946B12;
+  --color-dw-green: #3F6B4F;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* MapLibre overrides */
+.maplibregl-map { font-family: var(--font-sans) !important; }
+.maplibregl-popup-content { border-radius: 12px !important; padding: 12px 16px !important; font-size: 13px !important; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #a1a1aa; }
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
+
+/* Skeleton shimmer animation */
+@keyframes shimmer {
+  100% { transform: translateX(200%); }
+}
+
+/* Hide scrollbar but keep functionality (used in TabBar, horizontal scroll areas) */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar { display: none; }
+
+/* Number count-up animation */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.4s ease-out both;
+}
+
+/* Staggered children animation */
+.stagger-children > * {
+  animation: fade-in-up 0.4s ease-out both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 360ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 420ms; }
+
+/* Dropdown appear animation (replaces framer-motion) */
+@keyframes dropdown-appear {
+  from { opacity: 0; transform: translateY(-8px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-dropdown-appear {
+  animation: dropdown-appear 0.15s ease-out both;
+}
+
+/* Tab content fade-slide animation (replaces framer-motion) */
+@keyframes tab-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-tab-enter {
+  animation: tab-enter 0.25s ease-out both;
+}
